@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/Dry_Bean_Dataset.csv
+      hash: md5
+      md5: 00681986c9768cac76134744c3d73ac5
+      size: 2484761
+    - path: src/prepare.py
+      hash: md5
+      md5: d4237046c3b500d780d08950a953664b
+      size: 2237
+    outs:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: b37d2e5053440c8dbc3fecbdaf762f8c
+      size: 494658
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 6ecc5165c2a45550fe00045d95d896f2
+      size: 1977960
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 6ecc5165c2a45550fe00045d95d896f2
+      size: 1977960
+    - path: src/train.py
+      hash: md5
+      md5: eaec13a12725898429aba4eca4d8b11c
+      size: 1240
+    outs:
+    - path: model/model.pkl
+      hash: md5
+      md5: 8348e77f939d261291ec8f0457926fbc
+      size: 14091361
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: b37d2e5053440c8dbc3fecbdaf762f8c
+      size: 494658
+    - path: model/model.pkl
+      hash: md5
+      md5: 8348e77f939d261291ec8f0457926fbc
+      size: 14091361
+    - path: src/evaluate.py
+      hash: md5
+      md5: 92318561d73d8a1ed0b1883bb35665ee
+      size: 2277
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: f8d1bcffb2619425cc65cfd8c0862a85
+      size: 150
