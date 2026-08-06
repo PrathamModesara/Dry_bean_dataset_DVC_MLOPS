@@ -36,7 +36,7 @@ print("Features :", X_train.shape[1])
 # Create Model
 # -----------------------------
 model = RandomForestClassifier(
-    n_estimators=200,
+    n_estimators=300,
     random_state=42
 )
 
