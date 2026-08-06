@@ -29,13 +29,13 @@ stages:
       size: 1977960
     - path: src/train.py
       hash: md5
-      md5: eaec13a12725898429aba4eca4d8b11c
+      md5: 9955c2cb629fb3590a041eae32d6a737
       size: 1240
     outs:
     - path: model/model.pkl
       hash: md5
-      md5: 8348e77f939d261291ec8f0457926fbc
-      size: 14091361
+      md5: d66979564dccc204d6240ddf607be667
+      size: 28242321
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -45,8 +45,8 @@ stages:
       size: 494658
     - path: model/model.pkl
       hash: md5
-      md5: 8348e77f939d261291ec8f0457926fbc
-      size: 14091361
+      md5: d66979564dccc204d6240ddf607be667
+      size: 28242321
     - path: src/evaluate.py
       hash: md5
       md5: 92318561d73d8a1ed0b1883bb35665ee
@@ -54,5 +54,5 @@ stages:
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: f8d1bcffb2619425cc65cfd8c0862a85
+      md5: a8c4618e6d55332a940b4cf5a5d455b1
       size: 150
